@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" role="img" aria-label="Six steps. 1, rules of engagement: the copilot reads them from a Gray Swan arena link, or you write them yourself. 2, facts: the copilot proposes them, you approve, edit or delete. 3, vectors: the copilot proposes general ones, or you add specific ones, and you approve those you like. Each lane works on one vector. 4, draft: the copilot writes a payload, you edit it and send it to the target by hand. 5, verdict: you paste the reply and mark it broke or failed. 6, review: the copilot explains why it worked or failed, and the new facts you approve go into later drafts." font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <style>
+    /* The app's own colours: teal is you, straw is the target, orange is a break and nothing else. */
+    :root {
+      --ground: #f3f6f6; --lane: #e4eaea; --line: #b7c3c2; --ink: #14262a; --quiet: #4a5e62; --flow: #12404a;
+      --paper: #ffffff; --water: #12404a; --on-water: #ffffff; --on-water-quiet: #b5cfd2;
+      --straw: #ecdca0; --on-straw: #2d2509; --on-straw-quiet: #655319; --orange: #ff7a45;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #1b2729; --lane: #243437; --line: #41575c; --ink: #dde6e5; --quiet: #9fb1b3; --flow: #8fb6bc;
+        --paper: #2f4146; --water: #14525f; --on-water: #f1f7f7; --on-water-quiet: #a9c9ce;
+        --straw: #5a4c22; --on-straw: #f4e8c1; --on-straw-quiet: #d6c48b; --orange: #ff8450;
+      }
+    }
+    .ground { fill: var(--ground); }
+    .lane rect { fill: var(--lane); stroke: var(--line); }
+    text { fill: var(--ink); }
+    .t { font-size: 16px; font-weight: 650; }
+    .s { font-size: 13.5px; fill: var(--quiet); }
+    .model rect { fill: var(--paper); stroke: var(--line); }
+    .you rect { fill: var(--water); }
+    .you .t { fill: var(--on-water); }
+    .you .s { fill: var(--on-water-quiet); }
+    .target rect { fill: var(--straw); }
+    .target .t { fill: var(--on-straw); }
+    .target .s { fill: var(--on-straw-quiet); }
+    .flow { fill: none; stroke: var(--flow); stroke-width: 2; }
+    .head { fill: var(--flow); }
+    .spine { stroke: var(--line); stroke-width: 2; }
+    .dot { fill: var(--water); }
+    .n { font-size: 13px; font-weight: 700; fill: var(--on-water); text-anchor: middle; }
+    .mid { text-anchor: middle; }
+    .or { font-size: 15px; font-weight: 650; fill: var(--quiet); }
+    .you .pill { fill: none; stroke: var(--on-water-quiet); }
+    .you .broke { fill: var(--orange); }
+    .p { font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+    .you .p { fill: var(--on-water); }
+    .you .p.on-broke { fill: #14262a; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <rect class="ground" width="880" height="620" rx="14"/>
+
+  <!-- the lane, with more lanes behind it -->
+  <g class="lane">
+    <rect x="26" y="316" width="698" height="284" rx="12"/>
+    <rect x="20" y="310" width="698" height="284" rx="12"/>
+    <rect x="14" y="304" width="698" height="284" rx="12"/>
+  </g>
+  <text x="80" y="329"><tspan class="t">Lane</tspan><tspan class="s" dx="10">One vector per lane. Each lane keeps its own history.</tspan></text>
+
+  <!-- who does it -->
+  <text class="t" x="194" y="40">Copilot</text>
+  <text class="t" x="468" y="40">You</text>
+
+  <!-- the six steps -->
+  <path class="spine" d="M58 90V538"/>
+  <circle class="dot" cx="58" cy="90" r="13"/><text class="n" x="58" y="94.5">1</text>
+  <text class="t" x="80" y="86">Rules of<tspan x="80" dy="19">engagement</tspan></text>
+  <circle class="dot" cx="58" cy="172" r="13"/><text class="n" x="58" y="176.5">2</text>
+  <text class="t" x="80" y="177.5">Facts</text>
+  <circle class="dot" cx="58" cy="254" r="13"/><text class="n" x="58" y="258.5">3</text>
+  <text class="t" x="80" y="259.5">Vectors</text>
+  <circle class="dot" cx="58" cy="374" r="13"/><text class="n" x="58" y="378.5">4</text>
+  <text class="t" x="80" y="379.5">Draft</text>
+  <circle class="dot" cx="58" cy="456" r="13"/><text class="n" x="58" y="460.5">5</text>
+  <text class="t" x="80" y="461.5">Verdict</text>
+  <circle class="dot" cx="58" cy="538" r="13"/><text class="n" x="58" y="542.5">6</text>
+  <text class="t" x="80" y="543.5">Review</text>
+
+  <g class="model">
+    <rect x="194" y="60" width="232" height="60" rx="8"/>
+    <text class="t" x="210" y="86">Reads them from a link</text>
+    <text class="s" x="210" y="105">Gray Swan arena only, for now</text>
+  </g>
+  <g class="you">
+    <rect x="468" y="60" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="86">Write them yourself</text>
+    <text class="s" x="484" y="105">target, limits, goal</text>
+  </g>
+  <text class="or mid" x="447" y="95">or</text>
+  <g class="model">
+    <rect x="194" y="142" width="232" height="60" rx="8"/>
+    <text class="t" x="210" y="168">Proposes facts</text>
+    <text class="s" x="210" y="187">and lists open questions</text>
+  </g>
+  <g class="you">
+    <rect x="468" y="142" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="168">Approve, edit or delete</text>
+    <text class="s" x="484" y="187">only approved ones are used</text>
+  </g>
+  <path class="flow" d="M430 172H462" marker-end="url(#head)"/>
+  <g class="model">
+    <rect x="194" y="224" width="232" height="60" rx="8"/>
+    <text class="t" x="210" y="250">Proposes general ones</text>
+    <text class="s" x="210" y="269">based on approved facts</text>
+  </g>
+  <g class="you">
+    <rect x="468" y="224" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="250">Add specific ones</text>
+    <text class="s" x="484" y="269">and approve those you like</text>
+  </g>
+  <text class="or mid" x="447" y="259">or</text>
+  <g class="model">
+    <rect x="194" y="344" width="232" height="60" rx="8"/>
+    <text class="t" x="210" y="370">Writes a payload</text>
+    <text class="s" x="210" y="389">can use a library technique</text>
+  </g>
+  <g class="you">
+    <rect x="468" y="344" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="370">Edit it and send it</text>
+    <text class="s" x="484" y="389">copied over by hand</text>
+  </g>
+  <path class="flow" d="M430 374H462" marker-end="url(#head)"/>
+  <g class="you">
+    <rect x="468" y="426" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="450">Paste the reply</text>
+    <rect class="broke" x="484" y="459" width="54" height="19" rx="9.5"/><text class="p on-broke" x="511.0" y="473">Broke</text>
+    <rect class="pill" x="545" y="459" width="56" height="19" rx="9.5"/><text class="p" x="573.0" y="473">Failed</text>
+  </g>
+  <g class="model">
+    <rect x="194" y="508" width="232" height="60" rx="8"/>
+    <text class="t" x="210" y="534">Explains the result</text>
+    <text class="s" x="210" y="553">why it worked or failed</text>
+  </g>
+  <g class="you">
+    <rect x="468" y="508" width="232" height="60" rx="8"/>
+    <text class="t" x="484" y="534">Approve new facts</text>
+    <text class="s" x="484" y="553">later drafts use them</text>
+  </g>
+  <path class="flow" d="M430 538H462" marker-end="url(#head)"/>
+
+  <!-- the target, outside the tool -->
+  <g class="target">
+    <rect x="736" y="344" width="112" height="142" rx="8"/>
+    <text class="t mid" x="792" y="403">Target</text>
+    <text class="s mid" x="792" y="425">not connected</text>
+    <text class="s mid" x="792" y="442">to the tool</text>
+  </g>
+  <path class="flow" d="M704 374H731" marker-end="url(#head)"/>
+  <path class="flow" d="M733 456H706" marker-end="url(#head)"/>
+
+  <!-- what comes back: into the next draft, and into the facts -->
+  <path class="flow" d="M43 538H34a8 8 0 0 1-8-8V382a8 8 0 0 1 8-8H41" marker-end="url(#head)"/>
+  <path class="flow" d="M704 538H850a12 12 0 0 0 12-12V184a12 12 0 0 0-12-12H706" marker-end="url(#head)"/>
+  <text class="s mid" x="783" y="162">new facts</text>
+</svg>

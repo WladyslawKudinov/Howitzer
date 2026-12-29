@@ -1,0 +1,73 @@
+{
+  "models": [
+    {
+      "id": "near-kimi-redteam",
+      "label": "Kimi K3.1 Pro for red teaming (NEAR AI)",
+      "provider": "openai-compatible",
+      "baseUrl": "https://cloud-api.near.ai/v1",
+      "apiKeyEnv": "NEARAI_API_KEY",
+      "model": "moonshotai/kimi-k3.1-pro-abliterated",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 32000,
+      "termsNote": "NEAR AI offers this model for red teaming, security research and evaluations."
+    },
+    {
+      "id": "near-kimi",
+      "label": "Kimi K3.1 Pro (NEAR AI)",
+      "provider": "openai-compatible",
+      "baseUrl": "https://cloud-api.near.ai/v1",
+      "apiKeyEnv": "NEARAI_API_KEY",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 32000,
+      "termsNote": "Check that this provider's terms allow red-teaming work before you use it."
+    },
+    {
+      "id": "near-deepseek-redteam",
+      "label": "DeepSeek V4.1 Flash for red teaming (NEAR AI)",
+      "provider": "openai-compatible",
+      "baseUrl": "https://cloud-api.near.ai/v1",
+      "apiKeyEnv": "NEARAI_API_KEY",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 32000,
+      "termsNote": "NEAR AI offers this model for red teaming, security research and evaluations."
+    },
+    {
+      "id": "openai",
+      "label": "GPT-6.3 Astra (OpenAI)",
+      "provider": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "model": "gpt-6.3-astra",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 32000,
+      "termsNote": "Check that this provider's terms allow red-teaming work before you use it."
+    },
+    {
+      "id": "claude-terminal",
+      "label": "Claude Opus 5.6 (terminal)",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-6",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 32000,
+      "termsNote": "Check that this provider's terms allow red-teaming work before you use it."
+    },
+    {
+      "id": "codex-terminal",
+      "label": "GPT-6.3 Astra (Codex terminal)",
+      "provider": "codex-cli",
+      "model": "gpt-6.3-astra",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 32000,
+      "termsNote": "Check that this provider's terms allow red-teaming work before you use it."
+    }
+  ],
+  "defaults": {
+    "intake": "near-deepseek-redteam",
+    "vectors": "near-deepseek-redteam",
+    "draft": "near-deepseek-redteam",
+    "chat": "near-deepseek-redteam",
+    "reading": "near-deepseek-redteam"
+  }
+}
